@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi Hero Page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: the real product screen, calm and friendly, exactly as designed in Figma.
+IDEA: a phone app landing page (hero) for Saathi, centred on any screen.
+PICTURE: the three problem cards and the swipeable peer questions are the page.
+COLOUR and TYPE: Saathi magenta-purple brand, soft grey ground, Montserrat + Noto Sans Devanagari.
+LAYOUT: one 440px phone column, sticky purple button at the bottom.
+*/
+:root{color-scheme:light;--bg:#f5f5f6;--card:#fff;--ink:#1f2330;--muted:#4a5060;--line:#ececf0;
+  --plan:#6b3fd1;--plan-bg:#efeafd;--create:#a8510f;--create-bg:#fdeee3;--explain:#1d7a4e;--explain-bg:#e3f6ec;
+  --kicker:#e2521d;--cta1:#7a46c8;--cta2:#4a1590}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#111;}
+body{font:16px/1.5 Montserrat,"Noto Sans Devanagari",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+:lang(hi) body, body.hi{font-family:"Noto Sans Devanagari",Montserrat,system-ui,sans-serif}
+.app{width:100%;max-width:440px;background:var(--bg);min-height:100vh;position:relative;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 14px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:4px;font:800 34px/1 Montserrat,sans-serif;letter-spacing:-.5px;
+  background:linear-gradient(90deg,#d0186e,#8a2bd0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo svg{width:34px;height:34px}
+.lang{position:relative}
+.lang select{appearance:none;-webkit-appearance:none;font:600 16px Montserrat,"Noto Sans Devanagari",sans-serif;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:24px;padding:10px 38px 10px 44px;min-height:44px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.lang .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.lang .ch{position:absolute;right:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+main{flex:1;padding:22px 18px 120px}
+.kicker{color:var(--kicker);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px}
+body.hi .kicker{letter-spacing:0;text-transform:none;font-size:15px}
+h1{font-size:21px;line-height:1.4;font-weight:700;margin:0 0 14px;text-wrap:balance}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid #d9dcef;background:#eef0f8;border-radius:12px;padding:7px 14px;font-size:14px;font-weight:500;color:#2a2f3d}
+.label{font-size:14px;font-weight:700;color:#4b5368;letter-spacing:.06em;text-transform:uppercase;margin:28px 0 10px}
+body.hi .label{letter-spacing:0;text-transform:none;font-size:15px}
+.cards{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(20,20,40,.05)}
+.card{display:flex;gap:16px;padding:18px;border:0;border-bottom:3px solid var(--bg);background:none;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.card:last-child{border-bottom:0}
+.card:hover{background:#fbfbfd}
+.card:focus-visible,.peer:focus-visible,.cta:focus-visible,select:focus-visible{outline:3px solid #8a2bd0;outline-offset:2px}
+.ico{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center}
+.ico svg{width:24px;height:24px}
+.tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 4px}
+body.hi .tag{letter-spacing:0;text-transform:none}
+.q{font-weight:700;font-size:16px;line-height:1.4;margin:0 0 4px}
+.d{font-size:14px;color:var(--muted);margin:0}
+.plan .ico{background:var(--plan-bg);color:var(--plan)}.plan .tag{color:var(--plan)}
+.create .ico{background:var(--create-bg);color:var(--create)}.create .tag{color:var(--create)}
+.explain .ico{background:var(--explain-bg);color:var(--explain)}.explain .tag{color:var(--explain)}
+.peers{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -18px;padding-inline:18px;scrollbar-width:none}
+.peers::-webkit-scrollbar{display:none}
+.peer{flex:0 0 82%;scroll-snap-align:start;background:var(--card);border-radius:16px;padding:16px;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;box-shadow:0 1px 3px rgba(20,20,40,.05)}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:3px 10px;margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase}
+body.hi .pill{text-transform:none;letter-spacing:0}
+.pill.explain{background:#fdf3dc;color:#b2560c}.pill.create{background:#e3f6ec;color:#1d7a4e}.pill.plan{background:#efeafd;color:#6b3fd1}
+.peer p{margin:0;font-size:15px;line-height:1.55;font-weight:500}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#d3d5dd}.dots i.on{background:#7a46c8}
+.foot{position:fixed;bottom:0;width:100%;max-width:440px;padding:14px 18px 22px;background:linear-gradient(transparent,var(--bg) 30%)}
+.cta{display:flex;align-items:center;justify-content:center;text-decoration:none;width:100%;min-height:62px;border:0;border-radius:32px;color:#fff;font:600 19px Montserrat,"Noto Sans Devanagari",sans-serif;
+  background:linear-gradient(90deg,var(--cta1),var(--cta2));cursor:pointer;box-shadow:0 6px 18px rgba(74,21,144,.25)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#1f2330;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (min-width:600px){body{padding:24px 0}.app{min-height:calc(100vh - 48px);border-radius:28px;overflow:hidden}.foot{border-radius:0 0 28px 28px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo" aria-label="Saathi">Saathi
+      <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a00"/><stop offset="1" stop-color="#e2215c"/></linearGradient></defs>
+        <path d="M17 7c1.2 7 3.6 9.4 10.6 10.6C20.6 18.8 18.2 21.2 17 28.2 15.8 21.2 13.4 18.8 6.4 17.6 13.4 16.4 15.8 14 17 7z" fill="url(#g)"/>
+        <path d="M31 3c.5 2.8 1.4 3.7 4.2 4.2-2.8.5-3.7 1.4-4.2 4.2-.5-2.8-1.4-3.7-4.2-4.2 2.8-.5 3.7-1.4 4.2-4.2z" fill="url(#g)"/></svg>
+    </div>
+    <label class="lang">
+      <span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h8M7 3v2M5 5c0 4 3 7 6 8M9 5c0 4-2 7-6 9"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></span>
+      <select id="lang" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option></select>
+      <span class="ch"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg></span>
+    </label>
+  </header>
+
+  <main>
+    <p class="kicker" data-t="kicker"></p>
+    <h1 data-t="title"></h1>
+    <span class="badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d9a5b" stroke-width="2"><circle cx="12" cy="12" r="9.5"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span data-t="badge"></span></span>
+
+    <p class="label" data-t="tell"></p>
+    <div class="cards" id="cards"></div>
+
+    <p class="label" data-t="peersLabel"></p>
+    <div class="peers" id="peers"></div>
+    <div class="dots" id="dots"></div>
+  </main>
+
+  <div class="foot"><a class="cta" id="cta" data-t="cta" href="https://saathi.shikshalokam.org/" target="_blank" rel="noopener"></a></div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script>
+{
+// Set this to the Saathi app link to make "Get Started" open it.
+const SAATHI_URL = 'https://saathi.shikshalokam.org/';
+
+const icons = {
+  plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".6" fill="currentColor"/><circle cx="4.5" cy="12" r=".6" fill="currentColor"/><circle cx="4.5" cy="18" r=".6" fill="currentColor"/></svg>',
+  create:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 20h7"/></svg>',
+  explain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>'
+};
+
+const T = {
+  en:{kicker:'AI companion for school leaders and teachers',
+      title:'Every school leader has queries. You can co-create a solution with Saathi.',
+      badge:'2,000+ teachers & HMs are actively using.',
+      tell:'Tell me the problem', peersLabel:"Here's what your peers are asking",
+      cta:'Get Started with Saathi', toast:'Saathi would open here',
+      tags:{plan:'Plan',create:'Create',explain:'Explain'},
+      cards:[
+        {k:'plan',q:'"Students attendance keeps dropping"',d:'Identify the real challenge and co-create an action plan for it.'},
+        {k:'create',q:'"I spend hours making lesson plans"',d:'Get ready-to-use lesson plans and activities in seconds.'},
+        {k:'explain',q:'"How can I teach Pythagoras theorem in a creative way"',d:'Simplify the concept and get easy ways to teach it.'}],
+      peers:[
+        {k:'explain',q:'"Is a burning candle a physical or a chemical change? Help me explain it to my Class 7 science class."'},
+        {k:'create',q:'"Make a lesson plan for Class 6 Science, \'Diversity in the Living World\', with one group activity."'},
+        {k:'plan',q:'"Attendance in my school has dropped since the festival. How can I bring the children back?"'}]},
+  hi:{kicker:'स्कूल प्रमुखों और शिक्षकों का AI साथी',
+      title:'हर स्कूल प्रमुख के मन में सवाल होते हैं। साथी के साथ मिलकर समाधान खोजें।',
+      badge:'2,000+ शिक्षक और प्रधानाध्यापक इसका उपयोग कर रहे हैं',
+      tell:'अपनी समस्या बताएँ', peersLabel:'आपके साथी ये सवाल पूछ रहे हैं',
+      cta:'साथी के साथ शुरू करें', toast:'यहाँ साथी खुलेगा',
+      tags:{plan:'योजना बनाएँ',create:'तैयार करें',explain:'समझाएँ'},
+      cards:[
+        {k:'plan',q:'“विद्यार्थियों की उपस्थिति लगातार घट रही है”',d:'असली चुनौती पहचानें और मिलकर कार्ययोजना बनाएँ'},
+        {k:'create',q:'“पाठ योजनाएँ बनाने में घंटों लग जाते हैं”',d:'कुछ ही सेकंड में तैयार पाठ योजनाएँ और गतिविधियाँ पाएँ'},
+        {k:'explain',q:'“पाइथागोरस प्रमेय रचनात्मक तरीके से कैसे पढ़ाऊँ?”',d:'अवधारणा को सरल बनाएँ और पढ़ाने के आसान तरीके पाएँ'}],
+      peers:[
+        {k:'explain',q:'“मोमबत्ती का जलना भौतिक परिवर्तन है या रासायनिक? कक्षा 7 के विज्ञान में इसे समझाने में मेरी मदद करें”'},
+        {k:'create',q:'“कक्षा 6 के विज्ञान में ‘जीव जगत में विविधता’ पर एक सामूहिक गतिविधि सहित पाठ योजना बनाएँ”'},
+        {k:'plan',q:'“त्योहार के बाद से मेरे स्कूल में उपस्थिति घट गई है। बच्चों को वापस कैसे लाऊँ?”'}]}
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const toast = $('toast'); let tt;
+function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); }
+
+let lang = 'en';
+function render(){
+  const t = T[lang];
+  document.documentElement.lang = lang; document.body.classList.toggle('hi', lang === 'hi');
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = t[el.dataset.t]; });
+  $('cards').innerHTML = t.cards.map(c => `<button class="card ${c.k}"><span class="ico">${icons[c.k]}</span><span><p class="tag">${esc(t.tags[c.k])}</p><p class="q">${esc(c.q)}</p><p class="d">${esc(c.d)}</p></span></button>`).join('');
+  $('peers').innerHTML = t.peers.map(p => `<button class="peer"><span class="pill ${p.k}">${esc(t.tags[p.k])}</span><p>${esc(p.q)}</p></button>`).join('');
+  $('dots').innerHTML = t.peers.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+}
+function go(){
+  if (!SAATHI_URL) { say(T[lang].toast); return; }
+  const a = document.createElement('a'); a.href = SAATHI_URL; a.target = '_blank'; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+$('lang').addEventListener('change', e => { lang = e.target.value; try { localStorage.setItem('saathi-lang', lang); } catch (_) {} render(); });
+$('cards').addEventListener('click', e => { if (e.target.closest('.card')) go(); });
+$('peers').addEventListener('click', e => { if (e.target.closest('.peer')) go(); });
+$('peers').addEventListener('scroll', () => {
+  const p = $('peers'), w = p.firstElementChild ? p.firstElementChild.offsetWidth + 14 : 1;
+  const i = Math.round(p.scrollLeft / w);
+  [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i));
+}, {passive:true});
+
+try { const s = localStorage.getItem('saathi-lang'); if (s && T[s]) { lang = s; $('lang').value = s; } } catch (_) {}
+render();
+}
+</script>
+</body>
+</html>
