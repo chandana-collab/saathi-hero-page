@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,7 +149,7 @@ const $ = id => document.getElementById(id);
 const toast = $('toast'); let tt;
 function say(msg){ toast.textContent = msg; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); }
 
-let lang = 'en';
+let lang = 'hi';
 function render(){
   const t = T[lang];
   document.documentElement.lang = lang; document.body.classList.toggle('hi', lang === 'hi');
@@ -173,7 +173,7 @@ $('peers').addEventListener('scroll', () => {
   [...$('dots').children].forEach((d, j) => d.classList.toggle('on', j === i));
 }, {passive:true});
 
-try { const s = localStorage.getItem('saathi-lang'); if (s && T[s]) { lang = s; $('lang').value = s; } } catch (_) {}
+$('lang').value = lang;   // always opens in Hindi
 render();
 }
 </script>
